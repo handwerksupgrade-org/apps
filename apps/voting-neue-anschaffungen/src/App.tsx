@@ -91,18 +91,31 @@ export default function App() {
     setShowNewForm(true);
   };
 
-  const handleMarkCompleted = async (id: string, name: string, preis: number) => {
+  const handleMarkStatus = async (id: string, name: string, preis: number, status: 'Wird umgesetzt' | 'Umgesetzt') => {
     if (!adminPin) return;
     try {
-      const result = await addBudgetTransaction({
-        pin: adminPin,
-        beschreibung: `Anschaffung: ${name}`,
-        betrag: preis,
-        typ: 'Ausgabe',
-        submissionId: id,
-      });
-      setBudget(result.newBalance);
-      toast.success(`"${name}" als umgesetzt markiert – ${preis.toFixed(2).replace('.', ',')} € abgebucht`);
+      if (status === 'Umgesetzt' && preis > 0) {
+        const result = await addBudgetTransaction({
+          pin: adminPin,
+          beschreibung: `Anschaffung: ${name}`,
+          betrag: preis,
+          typ: 'Ausgabe',
+          submissionId: id,
+          setStatus: 'Umgesetzt',
+        });
+        setBudget(result.newBalance);
+        toast.success(`"${name}" umgesetzt – ${preis.toFixed(2).replace('.', ',')} € abgebucht`);
+      } else {
+        await addBudgetTransaction({
+          pin: adminPin,
+          beschreibung: status === 'Wird umgesetzt' ? `Beschlossen: ${name}` : `Anschaffung: ${name}`,
+          betrag: 0,
+          typ: 'Ausgabe',
+          submissionId: id,
+          setStatus: status,
+        });
+        toast.success(`"${name}" als „${status}" markiert`);
+      }
       load();
     } catch (e: any) {
       toast.error(e?.message || 'Fehler');
@@ -118,8 +131,11 @@ export default function App() {
       s.vorgeschlagenVon.toLowerCase().includes(search.toLowerCase())
     )
     .sort((a, b) => {
-      // Umgesetzte ans Ende
-      if (a.umgesetzt !== b.umgesetzt) return a.umgesetzt ? 1 : -1;
+      // Sort by status: Offen first, then Wird umgesetzt, then Umgesetzt
+      const statusOrder: Record<string, number> = { 'Offen': 0, 'Wird umgesetzt': 1, 'Umgesetzt': 2 };
+      const aOrder = statusOrder[a.status] ?? 0;
+      const bOrder = statusOrder[b.status] ?? 0;
+      if (aOrder !== bOrder) return aOrder - bOrder;
       if (sortBy === 'votes') return b.voteCount - a.voteCount;
       if (sortBy === 'preis') return (a.preis ?? 0) - (b.preis ?? 0);
       return a.name.localeCompare(b.name);
@@ -219,7 +235,7 @@ export default function App() {
                 onEdit={() => handleEdit(s)}
                 onDelete={handleDelete}
                 isAdmin={isAdmin}
-                onMarkCompleted={handleMarkCompleted}
+                onMarkStatus={handleMarkStatus}
               />
             ))}
           </div>

@@ -9,6 +9,7 @@ export default createEndpoint({
     betrag: z.number(),
     typ: z.enum(['Einzahlung', 'Ausgabe', 'Bonus']),
     submissionId: z.string().optional(),
+    setStatus: z.enum(['Wird umgesetzt', 'Umgesetzt']).optional(),
   }),
   outputSchema: z.object({ success: z.boolean(), newBalance: z.number() }),
   execute: async ({ input }) => {
@@ -16,20 +17,23 @@ export default createEndpoint({
       throw new ZiteError({ code: 'UNAUTHORIZED', message: 'Ungültige Admin-PIN' });
     }
 
-    await BudgetTransaktionen.create({
-      record: {
-        beschreibung: input.beschreibung,
-        betrag: input.betrag,
-        typ: input.typ,
-        anschaffung: input.submissionId || undefined,
-      },
-    });
+    // Only create transaction if betrag > 0
+    if (input.betrag > 0) {
+      await BudgetTransaktionen.create({
+        record: {
+          beschreibung: input.beschreibung,
+          betrag: input.betrag,
+          typ: input.typ,
+          anschaffung: input.submissionId || undefined,
+        },
+      });
+    }
 
-    // If it's an Ausgabe linked to a submission, mark it as umgesetzt
-    if (input.typ === 'Ausgabe' && input.submissionId) {
+    // Update submission status if specified
+    if (input.submissionId && input.setStatus) {
       await VorschlgeFrNeuesWerkzeugSubmissions.update({
         id: input.submissionId,
-        record: { umgesetzt: true },
+        record: { umgesetzt: input.setStatus as any },
       });
     }
 
