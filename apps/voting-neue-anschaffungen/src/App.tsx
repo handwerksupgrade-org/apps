@@ -9,12 +9,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
-import { ShoppingCart, Search, Settings, RotateCcw, Plus } from 'lucide-react';
+import { ShoppingCart, Search, Settings, RotateCcw, Plus, BicepsFlexed } from 'lucide-react';
 import NewSubmissionDialog from './components/NewSubmissionDialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-
 type Submission = GetSubmissionsOutputType['submissions'][0];
-
 export default function App() {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(true);
@@ -24,58 +22,46 @@ export default function App() {
   const [voteTarget, setVoteTarget] = useState<Submission | null>(null);
   const [showResetAll, setShowResetAll] = useState(false);
   const [showNewForm, setShowNewForm] = useState(false);
-
   const load = async () => {
     const data = await getSubmissions({});
     setSubmissions(data.submissions);
     setLoading(false);
   };
-
-  useEffect(() => { load(); }, []);
-
+  useEffect(() => {
+    load();
+  }, []);
   const handleResetAll = async () => {
     await resetVotes({});
     toast.success('Alle Stimmen wurden zurückgesetzt');
     setShowResetAll(false);
     load();
   };
-
   const handleResetItem = async (id: string, name: string) => {
-    await resetVotes({ submissionId: id });
+    await resetVotes({
+      submissionId: id
+    });
     toast.success(`Stimmen für "${name}" zurückgesetzt`);
     load();
   };
-
   const kategorien = [...new Set(submissions.map(s => s.kategorie).filter(Boolean))];
-
-  const filtered = submissions
-    .filter(s => kategorie === 'all' || s.kategorie === kategorie)
-    .filter(s =>
-      s.name.toLowerCase().includes(search.toLowerCase()) ||
-      s.vorgeschlagenVon.toLowerCase().includes(search.toLowerCase())
-    )
-    .sort((a, b) => {
-      if (sortBy === 'votes') return b.voteCount - a.voteCount;
-      if (sortBy === 'preis') return (a.preis ?? 0) - (b.preis ?? 0);
-      return a.name.localeCompare(b.name);
-    });
-
-  return (
-    <div className="min-h-screen bg-background">
+  const filtered = submissions.filter(s => kategorie === 'all' || s.kategorie === kategorie).filter(s => s.name.toLowerCase().includes(search.toLowerCase()) || s.vorgeschlagenVon.toLowerCase().includes(search.toLowerCase())).sort((a, b) => {
+    if (sortBy === 'votes') return b.voteCount - a.voteCount;
+    if (sortBy === 'preis') return (a.preis ?? 0) - (b.preis ?? 0);
+    return a.name.localeCompare(b.name);
+  });
+  return <div className="min-h-screen bg-background">
       <Toaster />
       <header className="border-b border-border bg-card sticky top-0 z-10">
         <div className="container mx-auto px-4 py-5 flex items-center gap-3">
           <div className="p-2 rounded-lg bg-primary/10">
-            <ShoppingCart className="h-5 w-5 text-primary" />
+            <BicepsFlexed className='h-5 w-5 text-primary' />
           </div>
           <div>
             <h1 className="text-xl font-bold text-foreground">Anschaffungswünsche</h1>
             <p className="text-sm text-muted-foreground">Stimme für deine Favoriten ab</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
-            {!loading && (
-              <span className="text-sm text-muted-foreground hidden sm:block">{submissions.length} Einträge</span>
-            )}
+            {!loading && <span className="text-sm text-muted-foreground hidden sm:block">{submissions.length} Einträge</span>}
             <Button size="icon" onClick={() => setShowNewForm(true)} className="bg-green-600 hover:bg-green-700 text-white rounded-full h-9 w-9 shadow-sm">
               <Plus className="h-5 w-5" />
             </Button>
@@ -119,22 +105,14 @@ export default function App() {
           </Select>
         </div>
 
-        {loading ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {loading ? <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map(i => <Skeleton key={i} className="h-56 rounded-xl" />)}
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="text-center py-16 text-muted-foreground">
+          </div> : filtered.length === 0 ? <div className="text-center py-16 text-muted-foreground">
             <ShoppingCart className="h-10 w-10 mx-auto mb-3 opacity-40" />
             <p className="font-medium">Keine Einträge gefunden</p>
-          </div>
-        ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map(s => (
-              <SubmissionCard key={s.id} submission={s} onVote={() => setVoteTarget(s)} onResetVotes={handleResetItem} />
-            ))}
-          </div>
-        )}
+          </div> : <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map(s => <SubmissionCard key={s.id} submission={s} onVote={() => setVoteTarget(s)} onResetVotes={handleResetItem} />)}
+          </div>}
       </main>
 
       <VoteDialog submission={voteTarget} onClose={() => setVoteTarget(null)} onVoted={load} />
@@ -156,6 +134,5 @@ export default function App() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
-  );
+    </div>;
 }
