@@ -7,10 +7,10 @@ export default createEndpoint({
     nameDesWerkzeugs: z.string().min(1),
     unterkategorie: z.string().optional(),
     vorgeschlagenVon: z.string().min(1),
-    bestelllinkHandler: z.string().optional(),
-    preisMitMwSt: z.number().optional(),
+    bestelllinkHandler: z.string(),
+    preisMitMwSt: z.number(),
     prioritat: z.string().optional(),
-    begrundung: z.string().optional(),
+    begrundung: z.string(),
   }),
   outputSchema: z.object({ id: z.string() }),
   execute: async ({ input }) => {
