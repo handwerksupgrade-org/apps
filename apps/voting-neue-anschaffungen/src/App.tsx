@@ -9,7 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
-import { ShoppingCart, Search, Settings, RotateCcw } from 'lucide-react';
+import { ShoppingCart, Search, Settings, RotateCcw, Plus } from 'lucide-react';
+import NewSubmissionDialog from './components/NewSubmissionDialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 type Submission = GetSubmissionsOutputType['submissions'][0];
@@ -22,6 +23,7 @@ export default function App() {
   const [sortBy, setSortBy] = useState<'votes' | 'name' | 'preis'>('votes');
   const [voteTarget, setVoteTarget] = useState<Submission | null>(null);
   const [showResetAll, setShowResetAll] = useState(false);
+  const [showNewForm, setShowNewForm] = useState(false);
 
   const load = async () => {
     const data = await getSubmissions({});
@@ -74,6 +76,9 @@ export default function App() {
             {!loading && (
               <span className="text-sm text-muted-foreground hidden sm:block">{submissions.length} Einträge</span>
             )}
+            <Button size="icon" onClick={() => setShowNewForm(true)} className="bg-green-600 hover:bg-green-700 text-white rounded-full h-9 w-9 shadow-sm">
+              <Plus className="h-5 w-5" />
+            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -133,6 +138,7 @@ export default function App() {
       </main>
 
       <VoteDialog submission={voteTarget} onClose={() => setVoteTarget(null)} onVoted={load} />
+      <NewSubmissionDialog open={showNewForm} onClose={() => setShowNewForm(false)} onCreated={load} />
 
       <AlertDialog open={showResetAll} onOpenChange={setShowResetAll}>
         <AlertDialogContent>
