@@ -41,32 +41,27 @@ export default function SubmissionCard({ submission: s, onVote }: { submission: 
           )}
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-border">
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <div className="flex items-center gap-1.5 text-sm font-medium text-primary cursor-default">
-                  <ThumbsUp className="h-4 w-4" />
-                  {s.voteCount}
-                  {s.voters.length > 0 && <Users className="h-3.5 w-3.5 ml-1 text-muted-foreground" />}
-                </div>
-              </TooltipTrigger>
-              {s.voters.length > 0 && (
-                <TooltipContent>
-                  <p className="text-xs">{s.voters.join(', ')}</p>
-                </TooltipContent>
+        <div className="pt-3 border-t border-border space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-sm font-medium text-primary">
+              <ThumbsUp className="h-4 w-4" />
+              {s.voteCount} {s.voteCount === 1 ? 'Stimme' : 'Stimmen'}
+            </div>
+            <div className="flex items-center gap-3 text-sm text-muted-foreground">
+              {s.preis != null && <span>{s.preis.toFixed(2).replace('.', ',')} €</span>}
+              {s.bestelllink && (
+                <a href={s.bestelllink} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                  <ExternalLink className="h-4 w-4" />
+                </a>
               )}
-            </Tooltip>
-          </TooltipProvider>
-
-          <div className="flex items-center gap-3 text-sm text-muted-foreground">
-            {s.preis != null && <span>{s.preis.toFixed(2).replace('.', ',')} €</span>}
-            {s.bestelllink && (
-              <a href={s.bestelllink} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            )}
+            </div>
           </div>
+          {s.voters.length > 0 && (
+            <div className="flex items-start gap-1.5 text-xs text-muted-foreground">
+              <Users className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+              <span>{s.voters.join(', ')}</span>
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>
