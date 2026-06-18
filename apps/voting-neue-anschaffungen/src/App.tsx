@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react';
-import { getSubmissions, GetSubmissionsOutputType } from 'zite-endpoints-sdk';
+import { getSubmissions, GetSubmissionsOutputType, resetVotes } from 'zite-endpoints-sdk';
 import { Toaster } from '@/components/ui/sonner';
+import { toast } from 'sonner';
 import SubmissionCard from './components/SubmissionCard';
 import VoteDialog from './components/VoteDialog';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Wrench, Search } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { ShoppingCart, Search, Settings, RotateCcw } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 type Submission = GetSubmissionsOutputType['submissions'][0];
 
@@ -17,6 +21,7 @@ export default function App() {
   const [kategorie, setKategorie] = useState('all');
   const [sortBy, setSortBy] = useState<'votes' | 'name' | 'preis'>('votes');
   const [voteTarget, setVoteTarget] = useState<Submission | null>(null);
+  const [showResetAll, setShowResetAll] = useState(false);
 
   const load = async () => {
     const data = await getSubmissions({});
@@ -25,6 +30,19 @@ export default function App() {
   };
 
   useEffect(() => { load(); }, []);
+
+  const handleResetAll = async () => {
+    await resetVotes({});
+    toast.success('Alle Stimmen wurden zurückgesetzt');
+    setShowResetAll(false);
+    load();
+  };
+
+  const handleResetItem = async (id: string, name: string) => {
+    await resetVotes({ submissionId: id });
+    toast.success(`Stimmen für "${name}" zurückgesetzt`);
+    load();
+  };
 
   const kategorien = [...new Set(submissions.map(s => s.kategorie).filter(Boolean))];
 
@@ -46,45 +64,48 @@ export default function App() {
       <header className="border-b border-border bg-card sticky top-0 z-10">
         <div className="container mx-auto px-4 py-5 flex items-center gap-3">
           <div className="p-2 rounded-lg bg-primary/10">
-            <Wrench className="h-5 w-5 text-primary" />
+            <ShoppingCart className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-foreground">Werkzeug-Vorschläge</h1>
+            <h1 className="text-xl font-bold text-foreground">Anschaffungswünsche</h1>
             <p className="text-sm text-muted-foreground">Stimme für deine Favoriten ab</p>
           </div>
-          {!loading && (
-            <span className="ml-auto text-sm text-muted-foreground">{submissions.length} Vorschläge</span>
-          )}
+          <div className="ml-auto flex items-center gap-2">
+            {!loading && (
+              <span className="text-sm text-muted-foreground hidden sm:block">{submissions.length} Einträge</span>
+            )}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Settings className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => setShowResetAll(true)} className="text-destructive focus:text-destructive">
+                  <RotateCcw className="h-4 w-4 mr-2" />
+                  Alle Stimmen zurücksetzen
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
       </header>
 
       <main className="container mx-auto px-4 py-6 space-y-6">
-        {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Suche nach Name oder Person..."
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              className="pl-9"
-            />
+            <Input placeholder="Suche nach Name oder Person..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
           </div>
           <Select value={kategorie} onValueChange={setKategorie}>
-            <SelectTrigger className="w-full sm:w-44">
-              <SelectValue placeholder="Kategorie" />
-            </SelectTrigger>
+            <SelectTrigger className="w-full sm:w-44"><SelectValue placeholder="Kategorie" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Alle Kategorien</SelectItem>
-              {kategorien.map(k => (
-                <SelectItem key={k} value={k}>{k}</SelectItem>
-              ))}
+              {kategorien.map(k => <SelectItem key={k} value={k}>{k}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={sortBy} onValueChange={v => setSortBy(v as any)}>
-            <SelectTrigger className="w-full sm:w-44">
-              <SelectValue />
-            </SelectTrigger>
+            <SelectTrigger className="w-full sm:w-44"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="votes">Meiste Stimmen</SelectItem>
               <SelectItem value="name">Name A–Z</SelectItem>
@@ -93,32 +114,42 @@ export default function App() {
           </Select>
         </div>
 
-        {/* Content */}
         {loading ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3, 4, 5, 6].map(i => (
-              <Skeleton key={i} className="h-56 rounded-xl" />
-            ))}
+            {[1, 2, 3, 4, 5, 6].map(i => <Skeleton key={i} className="h-56 rounded-xl" />)}
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground">
-            <Wrench className="h-10 w-10 mx-auto mb-3 opacity-40" />
-            <p className="font-medium">Keine Vorschläge gefunden</p>
+            <ShoppingCart className="h-10 w-10 mx-auto mb-3 opacity-40" />
+            <p className="font-medium">Keine Einträge gefunden</p>
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map(s => (
-              <SubmissionCard key={s.id} submission={s} onVote={() => setVoteTarget(s)} />
+              <SubmissionCard key={s.id} submission={s} onVote={() => setVoteTarget(s)} onResetVotes={handleResetItem} />
             ))}
           </div>
         )}
       </main>
 
-      <VoteDialog
-        submission={voteTarget}
-        onClose={() => setVoteTarget(null)}
-        onVoted={load}
-      />
+      <VoteDialog submission={voteTarget} onClose={() => setVoteTarget(null)} onVoted={load} />
+
+      <AlertDialog open={showResetAll} onOpenChange={setShowResetAll}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Alle Stimmen zurücksetzen?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Alle abgegebenen Stimmen für sämtliche Anschaffungswünsche werden unwiderruflich gelöscht.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Abbrechen</AlertDialogCancel>
+            <AlertDialogAction onClick={handleResetAll} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+              Zurücksetzen
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
