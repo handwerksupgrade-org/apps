@@ -21,7 +21,6 @@ export default function App() {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [kategorie, setKategorie] = useState('all');
   const [sortBy, setSortBy] = useState<'votes' | 'name' | 'preis'>('votes');
   const [voteTarget, setVoteTarget] = useState<Submission | null>(null);
   const [showResetAll, setShowResetAll] = useState(false);
@@ -114,10 +113,7 @@ export default function App() {
     }
   };
 
-  const kategorien = [...new Set(submissions.map(s => s.kategorie).filter(Boolean))];
-
   const filtered = submissions
-    .filter(s => kategorie === 'all' || s.kategorie === kategorie)
     .filter(s =>
       s.name.toLowerCase().includes(search.toLowerCase()) ||
       s.vorgeschlagenVon.toLowerCase().includes(search.toLowerCase())
@@ -190,13 +186,6 @@ export default function App() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input placeholder="Suche nach Name oder Person..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
           </div>
-          <Select value={kategorie} onValueChange={setKategorie}>
-            <SelectTrigger className="w-full sm:w-44"><SelectValue placeholder="Kategorie" /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Alle Kategorien</SelectItem>
-              {kategorien.map(k => <SelectItem key={k} value={k}>{k}</SelectItem>)}
-            </SelectContent>
-          </Select>
           <Select value={sortBy} onValueChange={v => setSortBy(v as any)}>
             <SelectTrigger className="w-full sm:w-44"><SelectValue /></SelectTrigger>
             <SelectContent>

@@ -11,7 +11,6 @@ import type { GetSubmissionsOutputType } from 'zite-endpoints-sdk';
 
 type Submission = GetSubmissionsOutputType['submissions'][0];
 
-const kategorien = ['Staubsauger', 'Säge', 'Hobel', 'Akkuschrauber', 'Zubehör', 'Sonstiges'];
 const prioritaeten = ['Hoch', 'Mittel', 'Niedrig'];
 
 export default function NewSubmissionDialog({ open, onClose, onCreated, editItem }: {
@@ -23,7 +22,6 @@ export default function NewSubmissionDialog({ open, onClose, onCreated, editItem
   const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState('');
   const [von, setVon] = useState('');
-  const [kategorie, setKategorie] = useState('');
   const [prioritaet, setPrioritaet] = useState('');
   const [preis, setPreis] = useState('');
   const [link, setLink] = useState('');
@@ -33,13 +31,12 @@ export default function NewSubmissionDialog({ open, onClose, onCreated, editItem
     if (editItem) {
       setName(editItem.name);
       setVon(editItem.vorgeschlagenVon);
-      setKategorie(editItem.kategorie);
       setPrioritaet(editItem.prioritaet);
       setPreis(editItem.preis != null ? editItem.preis.toFixed(2).replace('.', ',') : '');
       setLink(editItem.bestelllink);
       setBegruendung(editItem.begruendung);
     } else {
-      setName(''); setVon(''); setKategorie(''); setPrioritaet('');
+      setName(''); setVon(''); setPrioritaet('');
       setPreis(''); setLink(''); setBegruendung('');
     }
   }, [editItem, open]);
@@ -51,7 +48,6 @@ export default function NewSubmissionDialog({ open, onClose, onCreated, editItem
       const data = {
         nameDesWerkzeugs: name.trim(),
         vorgeschlagenVon: von.trim(),
-        unterkategorie: kategorie || undefined,
         prioritat: prioritaet || undefined,
         preisMitMwSt: preis ? parseFloat(preis.replace(',', '.')) : 0,
         bestelllinkHandler: link.trim(),
@@ -83,30 +79,20 @@ export default function NewSubmissionDialog({ open, onClose, onCreated, editItem
           <DialogDescription>{isEdit ? 'Ändere die Details dieses Eintrags.' : 'Schlage ein neues Werkzeug oder Zubehör zur Anschaffung vor.'}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 pt-2">
-          <FormField label="Name des Werkzeugs *" id="f-name">
+          <FormField label="Name der Anschaffung *" id="f-name">
             <Input id="f-name" value={name} onChange={e => setName(e.target.value)} placeholder="z.B. Makita Akkuschrauber DDF487" autoFocus />
           </FormField>
           <FormField label="Vorgeschlagen von *" id="f-von">
             <Input id="f-von" value={von} onChange={e => setVon(e.target.value)} placeholder="Dein Name" />
           </FormField>
-          <div className="grid grid-cols-2 gap-3">
-            <FormField label="Unterkategorie" id="f-kat">
-              <Select value={kategorie} onValueChange={setKategorie}>
-                <SelectTrigger id="f-kat"><SelectValue placeholder="Wählen..." /></SelectTrigger>
-                <SelectContent>
-                  {kategorien.map(k => <SelectItem key={k} value={k}>{k}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </FormField>
-            <FormField label="Priorität" id="f-prio">
-              <Select value={prioritaet} onValueChange={setPrioritaet}>
-                <SelectTrigger id="f-prio"><SelectValue placeholder="Wählen..." /></SelectTrigger>
-                <SelectContent>
-                  {prioritaeten.map(p => <SelectItem key={p} value={p}>{p}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </FormField>
-          </div>
+          <FormField label="Priorität" id="f-prio">
+            <Select value={prioritaet} onValueChange={setPrioritaet}>
+              <SelectTrigger id="f-prio"><SelectValue placeholder="Wählen..." /></SelectTrigger>
+              <SelectContent>
+                {prioritaeten.map(p => <SelectItem key={p} value={p}>{p}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </FormField>
           <div className="grid grid-cols-2 gap-3">
             <FormField label="Preis mit MwSt. (€) *" id="f-preis">
               <Input id="f-preis" value={preis} onChange={e => setPreis(e.target.value)} placeholder="z.B. 149,99" inputMode="decimal" />

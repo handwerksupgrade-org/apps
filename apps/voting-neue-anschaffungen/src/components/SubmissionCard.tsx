@@ -84,7 +84,6 @@ export default function SubmissionCard({ submission: s, onVote, onResetVotes, on
           {s.begruendung && <p className="text-sm text-muted-foreground line-clamp-2">{s.begruendung}</p>}
 
           <div className="flex flex-wrap items-center gap-2">
-            {s.kategorie && <Badge variant="secondary">{s.kategorie}</Badge>}
             {s.prioritaet && (
               <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${priorityColor[s.prioritaet] || 'bg-muted text-muted-foreground'}`}>
                 {s.prioritaet}
