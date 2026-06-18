@@ -17,17 +17,14 @@ export default createEndpoint({
       throw new ZiteError({ code: 'UNAUTHORIZED', message: 'Ungültige Admin-PIN' });
     }
 
-    // Only create transaction if betrag > 0
-    if (input.betrag > 0) {
-      await BudgetTransaktionen.create({
-        record: {
-          beschreibung: input.beschreibung,
-          betrag: input.betrag,
-          typ: input.typ,
-          anschaffung: input.submissionId || undefined,
-        },
-      });
-    }
+    await BudgetTransaktionen.create({
+      record: {
+        beschreibung: input.beschreibung,
+        betrag: input.betrag,
+        typ: input.typ,
+        anschaffung: input.submissionId || undefined,
+      },
+    });
 
     // Update submission status if specified
     if (input.submissionId && input.setStatus) {

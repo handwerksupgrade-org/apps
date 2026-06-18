@@ -94,26 +94,18 @@ export default function App() {
   const handleMarkStatus = async (id: string, name: string, preis: number, status: 'Wird umgesetzt' | 'Umgesetzt') => {
     if (!adminPin) return;
     try {
-      if (status === 'Umgesetzt' && preis > 0) {
-        const result = await addBudgetTransaction({
-          pin: adminPin,
-          beschreibung: `Anschaffung: ${name}`,
-          betrag: preis,
-          typ: 'Ausgabe',
-          submissionId: id,
-          setStatus: 'Umgesetzt',
-        });
-        setBudget(result.newBalance);
-        toast.success(`"${name}" umgesetzt – ${preis.toFixed(2).replace('.', ',')} € abgebucht`);
+      const result = await addBudgetTransaction({
+        pin: adminPin,
+        beschreibung: status === 'Wird umgesetzt' ? `Beschlossen: ${name}` : `Anschaffung: ${name}`,
+        betrag: preis,
+        typ: 'Ausgabe',
+        submissionId: id,
+        setStatus: status,
+      });
+      setBudget(result.newBalance);
+      if (preis > 0) {
+        toast.success(`"${name}" → ${status} – ${preis.toFixed(2).replace('.', ',')} € abgebucht`);
       } else {
-        await addBudgetTransaction({
-          pin: adminPin,
-          beschreibung: status === 'Wird umgesetzt' ? `Beschlossen: ${name}` : `Anschaffung: ${name}`,
-          betrag: 0,
-          typ: 'Ausgabe',
-          submissionId: id,
-          setStatus: status,
-        });
         toast.success(`"${name}" als „${status}" markiert`);
       }
       load();
