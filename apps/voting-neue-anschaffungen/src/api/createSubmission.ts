@@ -11,7 +11,6 @@ export default createEndpoint({
     preisMitMwSt: z.number(),
     prioritat: z.string().optional(),
     begrundung: z.string(),
-    datum: z.string().optional(),
   }),
   outputSchema: z.object({ id: z.string() }),
   execute: async ({ input }) => {

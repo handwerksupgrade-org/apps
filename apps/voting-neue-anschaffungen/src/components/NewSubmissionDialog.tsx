@@ -28,7 +28,6 @@ export default function NewSubmissionDialog({ open, onClose, onCreated, editItem
   const [preis, setPreis] = useState('');
   const [link, setLink] = useState('');
   const [begruendung, setBegruendung] = useState('');
-  const [datum, setDatum] = useState('');
 
   useEffect(() => {
     if (editItem) {
@@ -39,10 +38,9 @@ export default function NewSubmissionDialog({ open, onClose, onCreated, editItem
       setPreis(editItem.preis != null ? editItem.preis.toFixed(2).replace('.', ',') : '');
       setLink(editItem.bestelllink);
       setBegruendung(editItem.begruendung);
-      setDatum(editItem.datum || '');
     } else {
       setName(''); setVon(''); setKategorie(''); setPrioritaet('');
-      setPreis(''); setLink(''); setBegruendung(''); setDatum('');
+      setPreis(''); setLink(''); setBegruendung('');
     }
   }, [editItem, open]);
 
@@ -58,7 +56,6 @@ export default function NewSubmissionDialog({ open, onClose, onCreated, editItem
         preisMitMwSt: preis ? parseFloat(preis.replace(',', '.')) : 0,
         bestelllinkHandler: link.trim(),
         begrundung: begruendung.trim(),
-        datum: datum || undefined,
       };
       if (editItem) {
         await updateSubmission({ id: editItem.id, ...data });
@@ -89,14 +86,9 @@ export default function NewSubmissionDialog({ open, onClose, onCreated, editItem
           <FormField label="Name des Werkzeugs *" id="f-name">
             <Input id="f-name" value={name} onChange={e => setName(e.target.value)} placeholder="z.B. Makita Akkuschrauber DDF487" autoFocus />
           </FormField>
-          <div className="grid grid-cols-2 gap-3">
-            <FormField label="Vorgeschlagen von *" id="f-von">
-              <Input id="f-von" value={von} onChange={e => setVon(e.target.value)} placeholder="Dein Name" />
-            </FormField>
-            <FormField label="Datum" id="f-datum">
-              <Input id="f-datum" type="date" value={datum} onChange={e => setDatum(e.target.value)} />
-            </FormField>
-          </div>
+          <FormField label="Vorgeschlagen von *" id="f-von">
+            <Input id="f-von" value={von} onChange={e => setVon(e.target.value)} placeholder="Dein Name" />
+          </FormField>
           <div className="grid grid-cols-2 gap-3">
             <FormField label="Unterkategorie" id="f-kat">
               <Select value={kategorie} onValueChange={setKategorie}>

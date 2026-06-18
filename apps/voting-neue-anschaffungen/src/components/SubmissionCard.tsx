@@ -26,7 +26,7 @@ export default function SubmissionCard({ submission: s, onVote, onResetVotes, on
   const [showReset, setShowReset] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
 
-  const formattedDate = s.datum ? format(parseISO(s.datum), 'dd.MM.yyyy', { locale: de }) : null;
+  const formattedDate = s.datum ? format(parseISO(s.datum), 'dd.MM.yyyy', { locale: de }) : undefined;
 
   return (
     <>

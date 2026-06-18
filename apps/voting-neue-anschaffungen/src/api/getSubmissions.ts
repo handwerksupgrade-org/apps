@@ -43,7 +43,7 @@ export default createEndpoint({
         preis: s.preisMitMwSt ?? null,
         prioritaet: s.prioritat || '',
         begruendung: s.begrundung || '',
-        datum: s.datum || '',
+        datum: s.erstelltAm || '',
         voteCount: (votesBySubmission.get(s.id) || []).length,
         voters: votesBySubmission.get(s.id) || [],
       })),

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-06-19T07:07:48.245Z",
+  "generatedAt": "2026-06-19T13:46:18.063Z",
   "integrations": {
     "vorschlage-fur-neues-werkzeug-database": {
       "idMappings": {
@@ -20,7 +20,7 @@
             "begrundung": "f611aTDrkDf",
             "source": "f32h5XDk5i6",
             "votes": "fo6sCMTH5JA",
-            "datum": "fiUicUWTASq"
+            "erstelltAm": "f9PmMM7C2d8"
           },
           "Votes": {
             "voterName": "fr3BSAKmpN9",
