@@ -1,0 +1,11 @@
+{
+  "integrations": {
+    "vorschlage-fur-neues-werkzeug-database": {
+      "type": "databases",
+      "connectionId": null,
+      "base": "VorschlageFurNeuesWerkzeugDatabase"
+    }
+  },
+  "accessMode": "external",
+  "id": "giwanjyc3h"
+}

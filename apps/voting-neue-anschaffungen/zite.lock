@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-06-18T17:22:16.195Z",
+  "integrations": {
+    "vorschlage-fur-neues-werkzeug-database": {
+      "idMappings": {
+        "base": "581ed1221ebe2d0a",
+        "tables": {
+          "VorschlgeFrNeuesWerkzeugSubmissions": "ta4UYNs63yY",
+          "Votes": "t5h6wVKtcwG"
+        },
+        "fields": {
+          "VorschlgeFrNeuesWerkzeugSubmissions": {
+            "nameDesWerkzeugs": "feNVGCs8vwa",
+            "unterkategorie": "faQGaC2X4xH",
+            "vorgeschlagenVon": "fexYwjR8HD8",
+            "bestelllinkHandler": "frr6Anh1JuP",
+            "preisMitMwSt": "fnzbJeE6Nsw",
+            "prioritat": "f6FCBWty91J",
+            "begrundung": "f611aTDrkDf",
+            "source": "f32h5XDk5i6",
+            "votes": "fo6sCMTH5JA"
+          },
+          "Votes": {
+            "voterName": "fr3BSAKmpN9",
+            "submission": "fdQNzsXW25Q",
+            "votedAt": "fvdisUdpKPp"
+          }
+        }
+      }
+    }
+  }
+}
