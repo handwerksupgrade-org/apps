@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getSubmissions, GetSubmissionsOutputType, resetVotes, deleteSubmission } from 'zite-endpoints-sdk';
+import { getSubmissions, GetSubmissionsOutputType, resetVotes, deleteSubmission, addBudgetTransaction, getBudget } from 'zite-endpoints-sdk';
 import { Toaster } from '@/components/ui/sonner';
 import { toast } from 'sonner';
 import SubmissionCard from './components/SubmissionCard';
@@ -9,8 +9,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
-import { ShoppingCart, Search, Settings, RotateCcw, Plus, BicepsFlexed } from 'lucide-react';
+import { ShoppingCart, Search, Settings, RotateCcw, Plus, BicepsFlexed, Shield, Wallet } from 'lucide-react';
 import NewSubmissionDialog from './components/NewSubmissionDialog';
+import AdminPinDialog from './components/AdminPinDialog';
+import BudgetPanel from './components/BudgetPanel';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 type Submission = GetSubmissionsOutputType['submissions'][0];
@@ -25,6 +27,11 @@ export default function App() {
   const [showResetAll, setShowResetAll] = useState(false);
   const [showNewForm, setShowNewForm] = useState(false);
   const [editItem, setEditItem] = useState<Submission | null>(null);
+  const [adminPin, setAdminPin] = useState<string | null>(null);
+  const [showPinDialog, setShowPinDialog] = useState(false);
+  const [budget, setBudget] = useState<number | null>(null);
+
+  const isAdmin = !!adminPin;
 
   const load = useCallback(async () => {
     const data = await getSubmissions({});
@@ -32,13 +39,20 @@ export default function App() {
     setLoading(false);
   }, []);
 
-  // Auto-refresh on mount, focus, and visibility change
+  const loadBudget = useCallback(async () => {
+    try {
+      const data = await getBudget({});
+      setBudget(data.balance);
+    } catch { /* ignore */ }
+  }, []);
+
   useEffect(() => {
     load();
+    loadBudget();
 
-    const handleFocus = () => load();
+    const handleFocus = () => { load(); loadBudget(); };
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible') load();
+      if (document.visibilityState === 'visible') { load(); loadBudget(); }
     };
 
     window.addEventListener('focus', handleFocus);
@@ -47,7 +61,7 @@ export default function App() {
       window.removeEventListener('focus', handleFocus);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [load]);
+  }, [load, loadBudget]);
 
   const handleResetAll = async () => {
     await resetVotes({});
@@ -77,6 +91,24 @@ export default function App() {
     setShowNewForm(true);
   };
 
+  const handleMarkCompleted = async (id: string, name: string, preis: number) => {
+    if (!adminPin) return;
+    try {
+      const result = await addBudgetTransaction({
+        pin: adminPin,
+        beschreibung: `Anschaffung: ${name}`,
+        betrag: preis,
+        typ: 'Ausgabe',
+        submissionId: id,
+      });
+      setBudget(result.newBalance);
+      toast.success(`"${name}" als umgesetzt markiert – ${preis.toFixed(2).replace('.', ',')} € abgebucht`);
+      load();
+    } catch (e: any) {
+      toast.error(e?.message || 'Fehler');
+    }
+  };
+
   const kategorien = [...new Set(submissions.map(s => s.kategorie).filter(Boolean))];
 
   const filtered = submissions
@@ -86,6 +118,8 @@ export default function App() {
       s.vorgeschlagenVon.toLowerCase().includes(search.toLowerCase())
     )
     .sort((a, b) => {
+      // Umgesetzte ans Ende
+      if (a.umgesetzt !== b.umgesetzt) return a.umgesetzt ? 1 : -1;
       if (sortBy === 'votes') return b.voteCount - a.voteCount;
       if (sortBy === 'preis') return (a.preis ?? 0) - (b.preis ?? 0);
       return a.name.localeCompare(b.name);
@@ -99,17 +133,32 @@ export default function App() {
           <div className="p-2 rounded-lg bg-primary/10">
             <BicepsFlexed className="h-5 w-5 text-primary" />
           </div>
-          <div>
-            <h1 className="text-xl font-bold text-foreground">Anschaffungswünsche</h1>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-3 flex-wrap">
+              <h1 className="text-xl font-bold text-foreground">Anschaffungswünsche</h1>
+              {budget !== null && (
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold">
+                  <Wallet className="h-3.5 w-3.5" />
+                  {budget.toFixed(2).replace('.', ',')} €
+                </div>
+              )}
+            </div>
             <p className="text-sm text-muted-foreground">Stimme für deine Favoriten ab</p>
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {!loading && (
               <span className="text-sm text-muted-foreground hidden sm:block">{submissions.length} Einträge</span>
             )}
             <Button size="icon" onClick={() => { setEditItem(null); setShowNewForm(true); }} className="bg-green-600 hover:bg-green-700 text-white rounded-full h-9 w-9 shadow-sm">
               <Plus className="h-5 w-5" />
             </Button>
+            {isAdmin ? (
+              <BudgetPanel adminPin={adminPin} onLogout={() => setAdminPin(null)} onBudgetChange={setBudget} />
+            ) : (
+              <Button variant="ghost" size="icon" onClick={() => setShowPinDialog(true)} title="Admin-Zugang">
+                <Shield className="h-4 w-4" />
+              </Button>
+            )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -169,6 +218,8 @@ export default function App() {
                 onResetVotes={handleResetItem}
                 onEdit={() => handleEdit(s)}
                 onDelete={handleDelete}
+                isAdmin={isAdmin}
+                onMarkCompleted={handleMarkCompleted}
               />
             ))}
           </div>
@@ -176,26 +227,18 @@ export default function App() {
       </main>
 
       <VoteDialog submission={voteTarget} onClose={() => setVoteTarget(null)} onVoted={load} />
-      <NewSubmissionDialog
-        open={showNewForm}
-        onClose={() => { setShowNewForm(false); setEditItem(null); }}
-        onCreated={load}
-        editItem={editItem}
-      />
+      <NewSubmissionDialog open={showNewForm} onClose={() => { setShowNewForm(false); setEditItem(null); }} onCreated={load} editItem={editItem} />
+      <AdminPinDialog open={showPinDialog} onClose={() => setShowPinDialog(false)} onVerified={pin => { setAdminPin(pin); setShowPinDialog(false); toast.success('Admin-Modus aktiviert'); }} />
 
       <AlertDialog open={showResetAll} onOpenChange={setShowResetAll}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Alle Stimmen zurücksetzen?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Alle abgegebenen Stimmen für sämtliche Anschaffungswünsche werden unwiderruflich gelöscht.
-            </AlertDialogDescription>
+            <AlertDialogDescription>Alle abgegebenen Stimmen für sämtliche Anschaffungswünsche werden unwiderruflich gelöscht.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Abbrechen</AlertDialogCancel>
-            <AlertDialogAction onClick={handleResetAll} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-              Zurücksetzen
-            </AlertDialogAction>
+            <AlertDialogAction onClick={handleResetAll} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Zurücksetzen</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

@@ -1,13 +1,14 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-06-19T13:46:18.063Z",
+  "generatedAt": "2026-06-19T18:38:25.051Z",
   "integrations": {
     "vorschlage-fur-neues-werkzeug-database": {
       "idMappings": {
         "base": "581ed1221ebe2d0a",
         "tables": {
           "VorschlgeFrNeuesWerkzeugSubmissions": "ta4UYNs63yY",
-          "Votes": "t5h6wVKtcwG"
+          "Votes": "t5h6wVKtcwG",
+          "BudgetTransaktionen": "t8BDQpbG4qQ"
         },
         "fields": {
           "VorschlgeFrNeuesWerkzeugSubmissions": {
@@ -20,12 +21,21 @@
             "begrundung": "f611aTDrkDf",
             "source": "f32h5XDk5i6",
             "votes": "fo6sCMTH5JA",
-            "erstelltAm": "f9PmMM7C2d8"
+            "erstelltAm": "f9PmMM7C2d8",
+            "umgesetzt": "fdp9Lc2K28q",
+            "budgetTransaktionen": "fpofW5mMcj7"
           },
           "Votes": {
             "voterName": "fr3BSAKmpN9",
             "submission": "fdQNzsXW25Q",
             "votedAt": "fvdisUdpKPp"
+          },
+          "BudgetTransaktionen": {
+            "beschreibung": "f8QWA2PAENS",
+            "betrag": "f4M8qvVuFB2",
+            "typ": "f9pAtc4jWcy",
+            "anschaffung": "fmWzf5d5Ers",
+            "erstelltAm": "fkVMgYPNRRo"
           }
         }
       }

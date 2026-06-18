@@ -9,5 +9,10 @@
   "accessMode": "external",
   "brandKitId": "bk_uCJNjg3bxU",
   "brandKitThemeHash": "gzkun6",
+  "envVars": {
+    "ZITE_ADMIN_PIN": {
+      "description": "Admin-PIN für den Zugriff auf Budget-Verwaltung und Anschaffungs-Freigaben"
+    }
+  },
   "id": "giwanjyc3h"
 }
