@@ -133,13 +133,13 @@ export default function SubmissionCard({ submission: s, onVote, onResetVotes, on
           <AlertDialogHeader>
             <AlertDialogTitle>Anschaffung beschließen?</AlertDialogTitle>
             <AlertDialogDescription>
-              „{s.name}" wird als „Wird umgesetzt" markiert. Das Budget wird noch nicht abgezogen – erst wenn du es später als „Umgesetzt" markierst.
+              „{s.name}" wird als „Wird umgesetzt" markiert{s.preis ? ` und ${s.preis.toFixed(2).replace('.', ',')} € vom Budget abgezogen` : ''}.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Abbrechen</AlertDialogCancel>
-            <AlertDialogAction onClick={() => { onMarkStatus?.(s.id, s.name, 0, 'Wird umgesetzt'); setShowApprove(false); }}>
-              Beschließen
+            <AlertDialogAction onClick={() => { onMarkStatus?.(s.id, s.name, s.preis ?? 0, 'Wird umgesetzt'); setShowApprove(false); }}>
+              Beschließen & Abbuchen
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -151,13 +151,13 @@ export default function SubmissionCard({ submission: s, onVote, onResetVotes, on
           <AlertDialogHeader>
             <AlertDialogTitle>Anschaffung als umgesetzt markieren?</AlertDialogTitle>
             <AlertDialogDescription>
-              „{s.name}" wird als „Umgesetzt" markiert{s.preis ? ` und ${s.preis.toFixed(2).replace('.', ',')} € vom Budget abgezogen` : ''}.
+              „{s.name}" wird als „Umgesetzt" markiert. Das Budget wurde bereits beim Beschluss abgezogen.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Abbrechen</AlertDialogCancel>
-            <AlertDialogAction onClick={() => { onMarkStatus?.(s.id, s.name, s.preis ?? 0, 'Umgesetzt'); setShowComplete(false); }}>
-              Umsetzen & Abbuchen
+            <AlertDialogAction onClick={() => { onMarkStatus?.(s.id, s.name, 0, 'Umgesetzt'); setShowComplete(false); }}>
+              Als umgesetzt markieren
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
