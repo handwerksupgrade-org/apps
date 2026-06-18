@@ -87,14 +87,14 @@ export default function NewSubmissionDialog({ open, onClose, onCreated }: {
             </FormField>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <FormField label="Preis mit MwSt. (€)" id="f-preis">
+            <FormField label="Preis mit MwSt. (€) *" id="f-preis">
               <Input id="f-preis" value={preis} onChange={e => setPreis(e.target.value)} placeholder="z.B. 149,99" inputMode="decimal" />
             </FormField>
-            <FormField label="Bestelllink / Händler" id="f-link">
+            <FormField label="Bestelllink / Händler *" id="f-link">
               <Input id="f-link" value={link} onChange={e => setLink(e.target.value)} placeholder="URL oder Händlername" />
             </FormField>
           </div>
-          <FormField label="Begründung" id="f-grund">
+          <FormField label="Begründung *" id="f-grund">
             <Textarea id="f-grund" value={begruendung} onChange={e => setBegruendung(e.target.value)} placeholder="Warum wird dieses Werkzeug benötigt?" rows={3} />
           </FormField>
           <Button onClick={handleSubmit} disabled={!name.trim() || !von.trim() || submitting} className="w-full">
