@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@project/components/ui/dialog';
+import { Input } from '@project/components/ui/input';
+import { Button } from '@project/components/ui/button';
+import { Label } from '@project/components/ui/label';
 import { toast } from 'sonner';
-import { vote } from 'zite-endpoints-sdk';
-import type { GetSubmissionsOutputType } from 'zite-endpoints-sdk';
+import { vote } from 'zitejs/api';
+import type { GetSubmissionsOutputType } from 'zitejs/api';
 
 type Submission = GetSubmissionsOutputType['submissions'][0];
 

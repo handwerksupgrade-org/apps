@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { createEndpoint, VorschlgeFrNeuesWerkzeugSubmissions, Votes } from 'zite-integrations-backend-sdk';
+import { zite } from 'zitejs/db';
+import { createEndpoint } from 'zitejs/backend';
 
 export default createEndpoint({
   description: 'Get all submissions with vote counts',
@@ -21,8 +22,8 @@ export default createEndpoint({
     })),
   }),
   execute: async () => {
-    const { records: submissions } = await VorschlgeFrNeuesWerkzeugSubmissions.findAll({});
-    const { records: allVotes } = await Votes.findAll({ limit: 2000 });
+    const { records: submissions } = await zite.vorschlgeFrNeuesWerkzeugSubmissions.findAll({});
+    const { records: allVotes } = await zite.votes.findAll({ limit: 2000 });
 
     const votesBySubmission = new Map<string, string[]>();
     for (const vote of allVotes) {

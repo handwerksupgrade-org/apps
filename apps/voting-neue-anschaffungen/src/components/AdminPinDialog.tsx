@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@project/components/ui/dialog';
+import { Input } from '@project/components/ui/input';
+import { Button } from '@project/components/ui/button';
 import { Lock } from 'lucide-react';
-import { verifyAdmin } from 'zite-endpoints-sdk';
+import { verifyAdmin } from 'zitejs/api';
 
 export default function AdminPinDialog({ open, onClose, onVerified }: {
   open: boolean;

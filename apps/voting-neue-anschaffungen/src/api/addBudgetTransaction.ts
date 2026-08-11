@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { createEndpoint, BudgetTransaktionen, VorschlgeFrNeuesWerkzeugSubmissions, ZiteError } from 'zite-integrations-backend-sdk';
+import { zite } from 'zitejs/db';
+import { createEndpoint, ZiteError } from 'zitejs/backend';
 
 export default createEndpoint({
   description: 'Add a budget transaction (admin only)',
@@ -17,7 +18,7 @@ export default createEndpoint({
       throw new ZiteError({ code: 'UNAUTHORIZED', message: 'Ungültige Admin-PIN' });
     }
 
-    await BudgetTransaktionen.create({
+    await zite.budgetTransaktionen.create({
       record: {
         beschreibung: input.beschreibung,
         betrag: input.betrag,
@@ -28,14 +29,14 @@ export default createEndpoint({
 
     // Update submission status if specified
     if (input.submissionId && input.setStatus) {
-      await VorschlgeFrNeuesWerkzeugSubmissions.update({
+      await zite.vorschlgeFrNeuesWerkzeugSubmissions.update({
         id: input.submissionId,
         record: { umgesetzt: input.setStatus as any },
       });
     }
 
     // Calculate new balance
-    const { records } = await BudgetTransaktionen.findAll({ limit: 2000 });
+    const { records } = await zite.budgetTransaktionen.findAll({ limit: 2000 });
     let balance = 0;
     for (const t of records) {
       const betrag = t.betrag ?? 0;

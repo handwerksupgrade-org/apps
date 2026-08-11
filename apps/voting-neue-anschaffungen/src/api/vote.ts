@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { createEndpoint, Votes, ZiteError } from 'zite-integrations-backend-sdk';
+import { zite } from 'zitejs/db';
+import { createEndpoint, ZiteError } from 'zitejs/backend';
 
 export default createEndpoint({
   description: 'Vote for a submission',
@@ -10,14 +11,14 @@ export default createEndpoint({
   outputSchema: z.object({ success: z.boolean() }),
   execute: async ({ input }) => {
     // Check if this person already voted for this submission
-    const { records: existing } = await Votes.findAll({
+    const { records: existing } = await zite.votes.findAll({
       filters: { voterName: input.voterName, submission: input.submissionId },
     });
     if (existing.length > 0) {
       throw new ZiteError({ code: 'CONFLICT', message: 'Du hast bereits für diesen Vorschlag abgestimmt.' });
     }
 
-    await Votes.create({
+    await zite.votes.create({
       record: {
         voterName: input.voterName,
         submission: input.submissionId,

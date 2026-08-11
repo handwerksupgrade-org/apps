@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createEndpoint, ZiteError } from 'zite-integrations-backend-sdk';
+import { createEndpoint, ZiteError } from 'zitejs/backend';
 
 export default createEndpoint({
   description: 'Verify admin PIN',

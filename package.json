@@ -1,0 +1,11 @@
+{
+  "name": "anschaffungsw-nsche",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "zitejs": "0.9.110"
+  }
+}

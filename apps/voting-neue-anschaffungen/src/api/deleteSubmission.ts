@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { createEndpoint, VorschlgeFrNeuesWerkzeugSubmissions, Votes } from 'zite-integrations-backend-sdk';
+import { zite } from 'zitejs/db';
+import { createEndpoint } from 'zitejs/backend';
 
 export default createEndpoint({
   description: 'Delete a submission and its votes',
@@ -7,11 +8,11 @@ export default createEndpoint({
   outputSchema: z.object({ success: z.boolean() }),
   execute: async ({ input }) => {
     // Delete associated votes first
-    const { records: votes } = await Votes.findAll({ filters: { submission: input.id }, limit: 2000 });
+    const { records: votes } = await zite.votes.findAll({ filters: { submission: input.id }, limit: 2000 });
     for (const vote of votes) {
-      await Votes.delete({ id: vote.id });
+      await zite.votes.delete({ id: vote.id });
     }
-    await VorschlgeFrNeuesWerkzeugSubmissions.delete({ id: input.id });
+    await zite.vorschlgeFrNeuesWerkzeugSubmissions.delete({ id: input.id });
     return { success: true };
   },
 });

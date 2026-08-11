@@ -1,11 +1,4 @@
 {
-  "integrations": {
-    "vorschlage-fur-neues-werkzeug-database": {
-      "type": "databases",
-      "connectionId": null,
-      "base": "VorschlageFurNeuesWerkzeugDatabase"
-    }
-  },
   "accessMode": "external",
   "brandKitId": "bk_uCJNjg3bxU",
   "brandKitThemeHash": "gzkun6",

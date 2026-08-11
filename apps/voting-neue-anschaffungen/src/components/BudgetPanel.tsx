@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getBudget, addBudgetTransaction, GetBudgetOutputType } from 'zite-endpoints-sdk';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { getBudget, addBudgetTransaction, GetBudgetOutputType } from 'zitejs/api';
+import { Button } from '@project/components/ui/button';
+import { Input } from '@project/components/ui/input';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@project/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Wallet, Plus, TrendingUp, TrendingDown, Star, History, LogOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';

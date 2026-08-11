@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { createEndpoint, VorschlgeFrNeuesWerkzeugSubmissions } from 'zite-integrations-backend-sdk';
+import { zite } from 'zitejs/db';
+import { createEndpoint } from 'zitejs/backend';
 
 export default createEndpoint({
   description: 'Update an existing submission',
@@ -16,7 +17,7 @@ export default createEndpoint({
   outputSchema: z.object({ success: z.boolean() }),
   execute: async ({ input }) => {
     const { id, ...record } = input;
-    await VorschlgeFrNeuesWerkzeugSubmissions.update({ id, record });
+    await zite.vorschlgeFrNeuesWerkzeugSubmissions.update({ id, record });
     return { success: true };
   },
 });

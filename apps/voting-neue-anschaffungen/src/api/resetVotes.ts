@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { createEndpoint, Votes } from 'zite-integrations-backend-sdk';
+import { zite } from 'zitejs/db';
+import { createEndpoint } from 'zitejs/backend';
 
 export default createEndpoint({
   description: 'Reset votes — all or for a specific submission',
@@ -9,10 +10,10 @@ export default createEndpoint({
   outputSchema: z.object({ deleted: z.number() }),
   execute: async ({ input }) => {
     const filters = input.submissionId ? { submission: input.submissionId } : {};
-    const { records } = await Votes.findAll({ filters, limit: 2000 });
+    const { records } = await zite.votes.findAll({ filters, limit: 2000 });
 
     for (const vote of records) {
-      await Votes.delete({ id: vote.id });
+      await zite.votes.delete({ id: vote.id });
     }
 
     return { deleted: records.length };

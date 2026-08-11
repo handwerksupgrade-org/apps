@@ -7,6 +7,9 @@
 
 @layer base {
   :root {
+    /* Backfilled during migration to 2.0 */
+    --font-serif: ui-serif;
+
     --background: 0 0% 100%;
     --foreground: 0 0% 4%;
 

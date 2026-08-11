@@ -1,19 +1,19 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getSubmissions, GetSubmissionsOutputType, resetVotes, deleteSubmission, addBudgetTransaction, getBudget } from 'zite-endpoints-sdk';
-import { Toaster } from '@/components/ui/sonner';
+import { getSubmissions, GetSubmissionsOutputType, resetVotes, deleteSubmission, addBudgetTransaction, getBudget } from 'zitejs/api';
+import { Toaster } from '@project/components/ui/sonner';
 import { toast } from 'sonner';
 import SubmissionCard from './components/SubmissionCard';
 import VoteDialog from './components/VoteDialog';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Button } from '@/components/ui/button';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { Input } from '@project/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
+import { Skeleton } from '@project/components/ui/skeleton';
+import { Button } from '@project/components/ui/button';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@project/components/ui/alert-dialog';
 import { ShoppingCart, Search, Settings, RotateCcw, Plus, BicepsFlexed, Shield, Wallet } from 'lucide-react';
 import NewSubmissionDialog from './components/NewSubmissionDialog';
 import AdminPinDialog from './components/AdminPinDialog';
 import BudgetPanel from './components/BudgetPanel';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@project/components/ui/dropdown-menu';
 
 type Submission = GetSubmissionsOutputType['submissions'][0];
 

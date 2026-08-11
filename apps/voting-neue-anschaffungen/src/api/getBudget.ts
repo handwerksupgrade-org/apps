@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { createEndpoint, BudgetTransaktionen } from 'zite-integrations-backend-sdk';
+import { zite } from 'zitejs/db';
+import { createEndpoint } from 'zitejs/backend';
 
 export default createEndpoint({
   description: 'Get current budget balance and recent transactions',
@@ -15,7 +16,7 @@ export default createEndpoint({
     })),
   }),
   execute: async () => {
-    const { records } = await BudgetTransaktionen.findAll({ limit: 2000 });
+    const { records } = await zite.budgetTransaktionen.findAll({ limit: 2000 });
 
     let balance = 0;
     for (const t of records) {

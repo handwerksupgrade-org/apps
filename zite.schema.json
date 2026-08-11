@@ -1,0 +1,340 @@
+{
+  "tables": [
+    {
+      "id": "ta4UYNs63yY",
+      "sdkName": "vorschlgeFrNeuesWerkzeugSubmissions",
+      "primaryFieldId": "feNVGCs8vwa",
+      "fields": [
+        {
+          "id": "feNVGCs8vwa",
+          "sdkName": "nameDesWerkzeugs",
+          "definition": {
+            "name": "Name des Werkzeugs",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faQGaC2X4xH",
+          "sdkName": "unterkategorie",
+          "definition": {
+            "name": "Unterkategorie",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "iRmy",
+                  "label": "Staubsauger",
+                  "color": "purple"
+                },
+                {
+                  "value": "xa2M",
+                  "label": "Säge",
+                  "color": "orange"
+                },
+                {
+                  "value": "wHwC",
+                  "label": "Hobel",
+                  "color": "blue"
+                },
+                {
+                  "value": "3vwD",
+                  "label": "Akkuschrauber",
+                  "color": "gray"
+                },
+                {
+                  "value": "tUyV",
+                  "label": "Zubehör",
+                  "color": "red"
+                },
+                {
+                  "value": "jrrZ",
+                  "label": "Sonstiges",
+                  "color": "yellow"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fexYwjR8HD8",
+          "sdkName": "vorgeschlagenVon",
+          "definition": {
+            "name": "Vorgeschlagen von",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frr6Anh1JuP",
+          "sdkName": "bestelllinkHandler",
+          "definition": {
+            "name": "Bestelllink / Händler",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnzbJeE6Nsw",
+          "sdkName": "preisMitMwSt",
+          "definition": {
+            "name": "Preis mit MwSt. (€)",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "f6FCBWty91J",
+          "sdkName": "prioritat",
+          "definition": {
+            "name": "Priorität",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "1gGf",
+                  "label": "Hoch",
+                  "color": "purple"
+                },
+                {
+                  "value": "wMu5",
+                  "label": "Mittel",
+                  "color": "orange"
+                },
+                {
+                  "value": "rFDw",
+                  "label": "Niedrig",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f611aTDrkDf",
+          "sdkName": "begrundung",
+          "definition": {
+            "name": "Begründung",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f32h5XDk5i6",
+          "sdkName": "source",
+          "definition": {
+            "name": "Source",
+            "type": "source",
+            "template": {}
+          }
+        },
+        {
+          "id": "fo6sCMTH5JA",
+          "sdkName": "votes",
+          "definition": {
+            "name": "Votes",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t5h6wVKtcwG",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "fdQNzsXW25Q"
+            }
+          }
+        },
+        {
+          "id": "f9PmMM7C2d8",
+          "sdkName": "erstelltAm",
+          "definition": {
+            "name": "Erstellt am",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "european",
+              "timeFormat": "24h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fdp9Lc2K28q",
+          "sdkName": "umgesetzt",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "48dU",
+                  "label": "Offen",
+                  "color": "gray"
+                },
+                {
+                  "value": "bi4f",
+                  "label": "Wird umgesetzt",
+                  "color": "orange"
+                },
+                {
+                  "value": "r3Gq",
+                  "label": "Umgesetzt",
+                  "color": "green"
+                }
+              ],
+              "defaultValue": "48dU",
+              "disableColors": false
+            },
+            "replacesFieldId": "f66FuQiN1Eb",
+            "isTypeConversionReplacement": true
+          }
+        },
+        {
+          "id": "fpofW5mMcj7",
+          "sdkName": "budgetTransaktionen",
+          "definition": {
+            "name": "Budget Transaktionen",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t8BDQpbG4qQ",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "fmWzf5d5Ers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5h6wVKtcwG",
+      "sdkName": "votes",
+      "primaryFieldId": "fr3BSAKmpN9",
+      "fields": [
+        {
+          "id": "fr3BSAKmpN9",
+          "sdkName": "voterName",
+          "definition": {
+            "name": "Voter Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fdQNzsXW25Q",
+          "sdkName": "submission",
+          "definition": {
+            "name": "Submission",
+            "type": "linked_record",
+            "template": {
+              "tableId": "ta4UYNs63yY",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "fo6sCMTH5JA"
+            }
+          }
+        },
+        {
+          "id": "fvdisUdpKPp",
+          "sdkName": "votedAt",
+          "definition": {
+            "name": "Voted At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t8BDQpbG4qQ",
+      "sdkName": "budgetTransaktionen",
+      "primaryFieldId": "f8QWA2PAENS",
+      "fields": [
+        {
+          "id": "f8QWA2PAENS",
+          "sdkName": "beschreibung",
+          "definition": {
+            "name": "Beschreibung",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4M8qvVuFB2",
+          "sdkName": "betrag",
+          "definition": {
+            "name": "Betrag",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2
+            }
+          }
+        },
+        {
+          "id": "f9pAtc4jWcy",
+          "sdkName": "typ",
+          "definition": {
+            "name": "Typ",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "wZ2g",
+                  "label": "Einzahlung",
+                  "color": "green"
+                },
+                {
+                  "value": "eiiU",
+                  "label": "Ausgabe",
+                  "color": "red"
+                },
+                {
+                  "value": "g4c7",
+                  "label": "Bonus",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fmWzf5d5Ers",
+          "sdkName": "anschaffung",
+          "definition": {
+            "name": "Anschaffung",
+            "type": "linked_record",
+            "template": {
+              "tableId": "ta4UYNs63yY",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "fpofW5mMcj7"
+            }
+          }
+        },
+        {
+          "id": "fkVMgYPNRRo",
+          "sdkName": "erstelltAm",
+          "definition": {
+            "name": "Erstellt Am",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

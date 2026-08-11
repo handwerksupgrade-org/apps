@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@project/components/ui/card';
+import { Badge } from '@project/components/ui/badge';
+import { Button } from '@project/components/ui/button';
 import { ThumbsUp, ExternalLink, Users, RotateCcw, Pencil, Trash2, CalendarDays, CheckCircle2, Clock, ShoppingCart } from 'lucide-react';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
-import type { GetSubmissionsOutputType } from 'zite-endpoints-sdk';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@project/components/ui/alert-dialog';
+import type { GetSubmissionsOutputType } from 'zitejs/api';
 import { format, parseISO } from 'date-fns';
 import { de } from 'date-fns/locale';
 
