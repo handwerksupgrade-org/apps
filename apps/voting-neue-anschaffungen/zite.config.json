@@ -7,5 +7,12 @@
       "description": "Admin-PIN für den Zugriff auf Budget-Verwaltung und Anschaffungs-Freigaben"
     }
   },
-  "id": "giwanjyc3h"
+  "id": "giwanjyc3h",
+  "integrations": {
+    "email": {
+      "type": "email",
+      "connectionId": "svc_428654",
+      "provider": "gmail"
+    }
+  }
 }

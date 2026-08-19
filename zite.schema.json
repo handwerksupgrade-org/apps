@@ -3,6 +3,7 @@
     {
       "id": "ta4UYNs63yY",
       "sdkName": "vorschlgeFrNeuesWerkzeugSubmissions",
+      "name": "Vorschlge fr neues Werkzeug submissions",
       "primaryFieldId": "feNVGCs8vwa",
       "fields": [
         {
@@ -211,6 +212,7 @@
     {
       "id": "t5h6wVKtcwG",
       "sdkName": "votes",
+      "name": "Votes",
       "primaryFieldId": "fr3BSAKmpN9",
       "fields": [
         {
@@ -255,6 +257,7 @@
     {
       "id": "t8BDQpbG4qQ",
       "sdkName": "budgetTransaktionen",
+      "name": "Budget Transaktionen",
       "primaryFieldId": "f8QWA2PAENS",
       "fields": [
         {

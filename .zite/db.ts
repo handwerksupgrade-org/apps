@@ -60,8 +60,8 @@
 //   - Load the "zite:sql" skill for full SQL reference (formulas, lookups, etc.)
 //
 // Link tables for zite.sql() JOINs (use these exact names):
-//   "VorschlgeFrNeuesWerkzeugSubmissionsVotes" — columns: "vorschlgeFrNeuesWerkzeugSubmissionsId", "votesId"
-//   "BudgetTransaktionenVorschlgeFrNeuesWerkzeugSubmissions" — columns: "budgetTransaktionenId", "vorschlgeFrNeuesWerkzeugSubmissionsId"
+//   "VorschlgeFrNeuesWerkzeugSubmissionsVotes" — columns: "vorschlgeFrNeuesWerkzeugSubmissionsId", "votesId" (joins "Vorschlge fr neues Werkzeug submissions" and "Votes")
+//   "BudgetTransaktionenVorschlgeFrNeuesWerkzeugSubmissions" — columns: "budgetTransaktionenId", "vorschlgeFrNeuesWerkzeugSubmissionsId" (joins "Budget Transaktionen" and "Vorschlge fr neues Werkzeug submissions")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -86,7 +86,7 @@ export type ZiteAttachmentInput =
   | { url: string; filename?: string }
   | ZiteAttachment;
 
-/** A vorschlgeFrNeuesWerkzeugSubmissions record as it is read back. */
+/** A record in the "Vorschlge fr neues Werkzeug submissions" table, as it is read back. */
 export type VorschlgeFrNeuesWerkzeugSubmissionsRecordType = {
   id: string;
   /** Primary field. "Name des Werkzeugs" */
@@ -99,16 +99,16 @@ export type VorschlgeFrNeuesWerkzeugSubmissionsRecordType = {
   prioritat?: "Hoch" | "Mittel" | "Niedrig" | string;
   begrundung?: string;
   source?: any;
-  /** Links to votes. Single record only. "Votes" */
+  /** Links to votes ("Votes"). Single record only. "Votes" */
   votes?: string | string[];
   /** Read-only. "Erstellt am". Auto-set when record was created (ISO 8601) */
   erstelltAm?: string;
   umgesetzt?: "Offen" | "Wird umgesetzt" | "Umgesetzt" | string;
-  /** Links to budgetTransaktionen. Single record only. "Budget Transaktionen" */
+  /** Links to budgetTransaktionen ("Budget Transaktionen"). Single record only. "Budget Transaktionen" */
   budgetTransaktionen?: string | string[];
 };
 
-/** What you may write when creating or updating a vorschlgeFrNeuesWerkzeugSubmissions. */
+/** What you may write when creating or updating a record in the "Vorschlge fr neues Werkzeug submissions" table. */
 export type VorschlgeFrNeuesWerkzeugSubmissionsRecordInput = {
   nameDesWerkzeugs: string | null;
   unterkategorie: "Staubsauger" | "Säge" | "Hobel" | "Akkuschrauber" | "Zubehör" | "Sonstiges" | string | null;
@@ -122,24 +122,24 @@ export type VorschlgeFrNeuesWerkzeugSubmissionsRecordInput = {
   budgetTransaktionen: string | string[] | null;
 };
 
-/** A votes record as it is read back. */
+/** A record in the "Votes" table, as it is read back. */
 export type VotesRecordType = {
   id: string;
   /** Primary field. "Voter Name" */
   voterName?: string;
-  /** Links to vorschlgeFrNeuesWerkzeugSubmissions. Single record only. "Submission" */
+  /** Links to vorschlgeFrNeuesWerkzeugSubmissions ("Vorschlge fr neues Werkzeug submissions"). Single record only. "Submission" */
   submission?: string | string[];
   /** Read-only. "Voted At". Auto-set when record was created (ISO 8601) */
   votedAt?: string;
 };
 
-/** What you may write when creating or updating a votes. */
+/** What you may write when creating or updating a record in the "Votes" table. */
 export type VotesRecordInput = {
   voterName: string | null;
   submission: string | string[] | null;
 };
 
-/** A budgetTransaktionen record as it is read back. */
+/** A record in the "Budget Transaktionen" table, as it is read back. */
 export type BudgetTransaktionenRecordType = {
   id: string;
   /** Primary field. "Beschreibung" */
@@ -147,13 +147,13 @@ export type BudgetTransaktionenRecordType = {
   /** "Betrag". 2 decimal places, format: local (e.g. 1,000,000.50) */
   betrag?: number;
   typ?: "Einzahlung" | "Ausgabe" | "Bonus" | string;
-  /** Links to vorschlgeFrNeuesWerkzeugSubmissions. Single record only. "Anschaffung" */
+  /** Links to vorschlgeFrNeuesWerkzeugSubmissions ("Vorschlge fr neues Werkzeug submissions"). Single record only. "Anschaffung" */
   anschaffung?: string | string[];
   /** Read-only. "Erstellt Am". Auto-set when record was created (ISO 8601) */
   erstelltAm?: string;
 };
 
-/** What you may write when creating or updating a budgetTransaktionen. */
+/** What you may write when creating or updating a record in the "Budget Transaktionen" table. */
 export type BudgetTransaktionenRecordInput = {
   beschreibung: string | null;
   betrag: string | number | null;
@@ -191,9 +191,9 @@ export interface ZiteAuthUser {
 }
 
 export const zite = {
-  vorschlgeFrNeuesWerkzeugSubmissions: createTableClient<VorschlgeFrNeuesWerkzeugSubmissionsRecordType, VorschlgeFrNeuesWerkzeugSubmissionsRecordInput>('VorschlgeFrNeuesWerkzeugSubmissions'),
-  votes: createTableClient<VotesRecordType, VotesRecordInput>('Votes'),
-  budgetTransaktionen: createTableClient<BudgetTransaktionenRecordType, BudgetTransaktionenRecordInput>('BudgetTransaktionen'),
+  vorschlgeFrNeuesWerkzeugSubmissions: createTableClient<VorschlgeFrNeuesWerkzeugSubmissionsRecordType, VorschlgeFrNeuesWerkzeugSubmissionsRecordInput>('VorschlgeFrNeuesWerkzeugSubmissions'), // "Vorschlge fr neues Werkzeug submissions"
+  votes: createTableClient<VotesRecordType, VotesRecordInput>('Votes'), // "Votes"
+  budgetTransaktionen: createTableClient<BudgetTransaktionenRecordType, BudgetTransaktionenRecordInput>('BudgetTransaktionen'), // "Budget Transaktionen"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };
